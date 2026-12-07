@@ -1,0 +1,9 @@
+# WebStorm / JetBrains
+.idea/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Node (gdyby kiedyś był potrzebny)
+node_modules/
