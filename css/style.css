@@ -140,3 +140,57 @@ small {
 .skip-link:focus {
     top: 0;
 }
+
+/* ---------- 4. Stopka ---------- */
+.site-footer {
+    background-color: var(--grafit);
+    color: var(--kreda-ciemna);
+    padding: 3rem 1.5rem 1rem;
+    margin-top: 0;
+}
+
+.footer-grid {
+    max-width: var(--szerokosc);
+    margin: 0 auto;
+}
+
+/* selektor dziecka: nagłówki bezpośrednio w sekcjach stopki */
+.footer-grid > section > h2 {
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--piasek);
+    margin-bottom: 0.8rem;
+}
+
+.site-footer address {
+    font-style: normal;
+}
+
+.site-footer a {
+    color: inherit;
+}
+
+.footer-links,
+.social {
+    list-style: none;
+    padding: 0;
+}
+
+.hours dt {
+    font-weight: 600;
+    color: var(--kreda);
+}
+
+.hours dd {
+    margin: 0 0 0.4rem;
+}
+
+.copyright {
+    max-width: var(--szerokosc);
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--grafit-jasny);
+    text-align: center;
+    color: #a9b3ba;
+}
