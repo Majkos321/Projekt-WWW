@@ -1,1 +1,82 @@
-/* Chwyt — style własne */
+/* =========================================================
+   Chwyt — style własne
+   ========================================================= */
+
+/* ---------- 1. Zmienne: paleta kolorów i typografia ---------- */
+:root {
+    --grafit: #1f2a33;
+    --grafit-jasny: #2c3a45;
+    --kreda: #f5f3ee;
+    --kreda-ciemna: #e8e4da;
+    --pomarancz: #e8702a;
+    --pomarancz-ciemny: #c95a17;
+    --morski: #2a9d8f;
+    --piasek: #e9c46a;
+    --tekst: #26313a;
+    --tekst-jasny: #5a6670;
+
+    --font-naglowki: "Montserrat", Arial, sans-serif;
+    --font-tekst: "Open Sans", Arial, sans-serif;
+
+    --radius: 12px;
+    --cien: 0 6px 20px rgba(31, 42, 51, 0.12);
+    --szerokosc: 1200px;
+}
+
+/* ---------- 2. Baza — dziedziczenie ---------- */
+/* Kolor i czcionkę ustawiamy raz na body — reszta elementów je dziedziczy */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* miejsce na przyklejony nagłówek */
+}
+
+body {
+    font-family: var(--font-tekst);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--tekst);
+    background-color: var(--kreda);
+}
+
+/* Nagłówki mają wspólną czcionkę, ale dziedziczą kolor z rodzica */
+h1, h2, h3 {
+    font-family: var(--font-naglowki);
+    color: inherit;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+strong {
+    font-weight: 600;
+    color: var(--grafit);
+}
+
+em {
+    font-style: italic;
+    color: var(--morski);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+small {
+    font-size: 0.85em;
+}
