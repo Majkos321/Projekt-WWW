@@ -281,3 +281,103 @@ caption {
     color: var(--tekst-jasny);
     font-style: italic;
 }
+
+/* ---------- 7. Układ: nawigacja, hero, O nas (Flexbox) ---------- */
+.main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.nav-list {
+    display: flex;
+    gap: 1.75rem;
+}
+
+.hero {
+    max-width: var(--szerokosc);
+    margin: 0 auto;
+    padding: 4rem 1.5rem 5rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* flex: grow shrink basis — tekst i grafika dzielą miejsce */
+.hero-text {
+    flex: 1 1 50%;
+}
+
+.hero-img {
+    flex: 1 1 50%;
+    margin: 0;
+}
+
+.hero-img img {
+    border-radius: var(--radius);
+    box-shadow: var(--cien);
+}
+
+.lead-text {
+    font-size: 1.25rem;
+    color: var(--tekst-jasny);
+    margin: 1.25rem 0 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.about {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.about-img,
+.about-text {
+    flex: 1;
+}
+
+.about-img img {
+    border-radius: var(--radius);
+}
+
+/* figcaption dziedziczy font, ale ma własny rozmiar i kolor */
+figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--tekst-jasny);
+}
+
+.stats {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: flex;
+    gap: 1rem;
+}
+
+.stats li {
+    flex: 1;
+    background-color: #fff;
+    border-radius: var(--radius);
+    padding: 1.25rem 1rem;
+    text-align: center;
+    box-shadow: var(--cien);
+    color: var(--tekst-jasny);
+    font-size: 0.95rem;
+}
+
+.stat-number {
+    display: block;
+    font-family: var(--font-naglowki);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--pomarancz);
+}
