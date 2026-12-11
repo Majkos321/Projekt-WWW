@@ -381,3 +381,161 @@ figcaption {
     font-weight: 800;
     color: var(--pomarancz);
 }
+
+/* ---------- 8. Siatki kart (CSS Grid) ---------- */
+.offer-grid,
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.offer-card,
+.price-card,
+.team-card {
+    background-color: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--cien);
+    overflow: hidden;
+}
+
+.offer-card {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 1.5rem;
+}
+
+.offer-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* wszystkie bezpośrednie dzieci karty oprócz obrazka dostają wcięcie */
+.offer-card > :not(img) {
+    padding: 0 1.5rem;
+}
+
+.offer-card h3 {
+    margin-top: 1.25rem;
+}
+
+.offer-card .more-link {
+    margin-top: auto; /* link zawsze na dole karty */
+}
+
+.price-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.price {
+    font-family: var(--font-naglowki);
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: var(--grafit);
+    margin: 0.5rem 0 1rem;
+}
+
+.price-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.price-card li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--kreda-ciemna);
+}
+
+.price-card .btn-main,
+.price-card .btn-outline {
+    margin-top: auto;
+}
+
+.price-card.featured {
+    border: 3px solid var(--pomarancz);
+}
+
+.table-title {
+    margin: 3.5rem 0 1rem;
+}
+
+.price-table th,
+.price-table td,
+.schedule-table th,
+.schedule-table td {
+    padding: 0.75rem 1rem;
+}
+
+/* Instruktorzy: Grid z auto-fit — liczba kolumn dopasowuje się sama */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.team-card {
+    text-align: center;
+    padding-bottom: 1.25rem;
+}
+
+.team-card h3 {
+    margin: 1rem 0 0.25rem;
+}
+
+.team-card p {
+    color: var(--tekst-jasny);
+    margin: 0;
+}
+
+/* Kontakt: formularz szerszy niż kolumna z danymi */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+}
+
+.contact-info address {
+    font-style: normal;
+    margin-bottom: 1.5rem;
+}
+
+.map img {
+    border-radius: var(--radius);
+    box-shadow: var(--cien);
+}
+
+/* Stopka: 4 kolumny */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.opinions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.opinion {
+    background-color: #fff;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 0;
+}
+
+.level {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.level-easy { background-color: #d4efe9; color: #17594f; }
+.level-medium { background-color: #faecc6; color: #6b5310; }
+.level-hard { background-color: #f8d9c6; color: #8a3a0b; }
