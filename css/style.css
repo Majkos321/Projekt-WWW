@@ -539,3 +539,197 @@ figcaption {
 .level-easy { background-color: #d4efe9; color: #17594f; }
 .level-medium { background-color: #faecc6; color: #6b5310; }
 .level-hard { background-color: #f8d9c6; color: #8a3a0b; }
+
+/* ---------- 9. Animacje: pseudoklasy, transition, pseudoelementy ---------- */
+
+/* Podkreślenie linków w menu rysowane przez ::after i animowane */
+.nav-list a {
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--pomarancz);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+    color: var(--piasek);
+}
+
+.nav-list a:hover::after,
+.nav-list a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* Krótka belka pod każdym nagłówkiem sekcji */
+.section > h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin-top: 0.6rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pomarancz), var(--piasek));
+}
+
+/* Przyciski */
+.btn-main,
+.btn-outline {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-main:hover {
+    background-color: var(--pomarancz-ciemny);
+    border-color: var(--pomarancz-ciemny);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(232, 112, 42, 0.35);
+}
+
+.btn-outline:hover {
+    background-color: var(--pomarancz);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.btn-main:active,
+.btn-outline:active {
+    transform: translateY(0);
+}
+
+/* Karty unoszą się po najechaniu */
+.offer-card,
+.price-card,
+.team-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card:hover,
+.price-card:hover,
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(31, 42, 51, 0.18);
+}
+
+.offer-card img,
+.team-card img {
+    transition: transform 0.4s ease;
+}
+
+.offer-card:hover img,
+.team-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Strzałka po linku „Więcej” */
+.more-link {
+    text-decoration: none;
+}
+
+.more-link::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.more-link:hover::after {
+    transform: translateX(4px);
+}
+
+/* Wyróżniony karnet — etykieta z ::before */
+.price-card.featured {
+    position: relative;
+    overflow: visible;
+}
+
+.price-card.featured::before {
+    content: "Najpopularniejszy";
+    position: absolute;
+    top: -0.85rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--pomarancz);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    padding: 0.25rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* Lista w karnecie — znaczek ✓ z ::before zamiast kropki */
+.price-card li::before {
+    content: "✓ ";
+    color: var(--morski);
+    font-weight: 700;
+}
+
+/* Duży cudzysłów w opiniach */
+.opinion {
+    position: relative;
+}
+
+.opinion::before {
+    content: "“";
+    position: absolute;
+    top: -0.4rem;
+    left: 1rem;
+    font-family: Georgia, serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--piasek);
+}
+
+/* Specjalizacja instruktora z atrybutu data-spec */
+.team-card {
+    position: relative;
+}
+
+.team-card::before {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.team-card[data-spec="boulder"]::before { content: "⛰ boulder"; }
+.team-card[data-spec="lina"]::before { content: "🧗 lina"; }
+.team-card[data-spec="dzieci"]::before { content: "★ dzieci"; }
+.team-card[data-spec="trening"]::before { content: "💪 trening"; }
+
+/* Linki w stopce */
+.site-footer a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: var(--piasek);
+    text-decoration: underline;
+}
+
+/* Wiersze tabeli podświetlane po najechaniu */
+.schedule-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #fff6ee;
+}
