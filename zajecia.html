@@ -46,56 +46,64 @@
         <section id="grafik" class="section" aria-labelledby="grafik-tytul">
             <h2 id="grafik-tytul">Grafik tygodniowy</h2>
 
-            <article class="schedule-day">
-                <h3>Poniedziałek</h3>
-                <div class="table-wrap">
-                    <table class="schedule-table">
-                        <caption>Zajęcia w poniedziałek</caption>
-                        <thead>
-                            <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><time>16:00</time></td><td>Dzieci 6–9 lat</td><td>Ola</td><td><span class="level level-easy">łatwy</span></td></tr>
-                            <tr><td><time>18:00</time></td><td>Kurs bulderingu od zera</td><td>Marek</td><td><span class="level level-easy">łatwy</span></td></tr>
-                            <tr><td><time>20:00</time></td><td>Trening siłowy</td><td>Kuba</td><td><span class="level level-hard">trudny</span></td></tr>
-                        </tbody>
-                    </table>
+            <ul class="nav nav-tabs schedule-tabs" id="dniTygodnia" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab-pon" data-bs-toggle="tab" data-bs-target="#dzien-pon" type="button" role="tab" aria-controls="dzien-pon" aria-selected="true">Poniedziałek</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-sr" data-bs-toggle="tab" data-bs-target="#dzien-sr" type="button" role="tab" aria-controls="dzien-sr" aria-selected="false">Środa</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab-sob" data-bs-toggle="tab" data-bs-target="#dzien-sob" type="button" role="tab" aria-controls="dzien-sob" aria-selected="false">Sobota</button>
+                </li>
+            </ul>
+            <div class="tab-content schedule-content">
+                <div class="tab-pane fade show active" id="dzien-pon" role="tabpanel" aria-labelledby="tab-pon" tabindex="0">
+                    <div class="table-wrap">
+                        <table class="table table-hover align-middle schedule-table">
+                            <caption>Zajęcia w poniedziałek</caption>
+                            <thead>
+                                <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><time>16:00</time></td><td>Dzieci 6–9 lat</td><td>Ola</td><td><span class="level level-easy">łatwy</span></td></tr>
+                                <tr><td><time>18:00</time></td><td>Kurs bulderingu od zera</td><td>Marek</td><td><span class="level level-easy">łatwy</span></td></tr>
+                                <tr><td><time>20:00</time></td><td>Trening siłowy</td><td>Kuba</td><td><span class="level level-hard">trudny</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </article>
-
-            <article class="schedule-day">
-                <h3>Środa</h3>
-                <div class="table-wrap">
-                    <table class="schedule-table">
-                        <caption>Zajęcia w środę</caption>
-                        <thead>
-                            <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><time>17:00</time></td><td>Dzieci 10–14 lat</td><td>Ola</td><td><span class="level level-medium">średni</span></td></tr>
-                            <tr><td><time>19:00</time></td><td>Kurs wspinaczki z liną</td><td>Zosia</td><td><span class="level level-medium">średni</span></td></tr>
-                            <tr><td><time>20:30</time></td><td>Technika na prowadzeniu</td><td>Zosia</td><td><span class="level level-hard">trudny</span></td></tr>
-                        </tbody>
-                    </table>
+                <div class="tab-pane fade" id="dzien-sr" role="tabpanel" aria-labelledby="tab-sr" tabindex="0">
+                    <div class="table-wrap">
+                        <table class="table table-hover align-middle schedule-table">
+                            <caption>Zajęcia w środę</caption>
+                            <thead>
+                                <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><time>17:00</time></td><td>Dzieci 10–14 lat</td><td>Ola</td><td><span class="level level-medium">średni</span></td></tr>
+                                <tr><td><time>19:00</time></td><td>Kurs wspinaczki z liną</td><td>Zosia</td><td><span class="level level-medium">średni</span></td></tr>
+                                <tr><td><time>20:30</time></td><td>Technika na prowadzeniu</td><td>Zosia</td><td><span class="level level-hard">trudny</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </article>
-
-            <article class="schedule-day">
-                <h3>Sobota</h3>
-                <div class="table-wrap">
-                    <table class="schedule-table">
-                        <caption>Zajęcia w sobotę</caption>
-                        <thead>
-                            <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td><time>10:00</time></td><td>Rodzinne wspinanie</td><td>Ola</td><td><span class="level level-easy">łatwy</span></td></tr>
-                            <tr><td><time>12:00</time></td><td>Kurs bulderingu od zera</td><td>Marek</td><td><span class="level level-easy">łatwy</span></td></tr>
-                            <tr><td><time>15:00</time></td><td>Mini-zawody bulderowe</td><td>Kuba</td><td><span class="level level-medium">średni</span></td></tr>
-                        </tbody>
-                    </table>
+                <div class="tab-pane fade" id="dzien-sob" role="tabpanel" aria-labelledby="tab-sob" tabindex="0">
+                    <div class="table-wrap">
+                        <table class="table table-hover align-middle schedule-table">
+                            <caption>Zajęcia w sobotę</caption>
+                            <thead>
+                                <tr><th scope="col">Godzina</th><th scope="col">Zajęcia</th><th scope="col">Instruktor</th><th scope="col">Poziom</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><time>10:00</time></td><td>Rodzinne wspinanie</td><td>Ola</td><td><span class="level level-easy">łatwy</span></td></tr>
+                                <tr><td><time>12:00</time></td><td>Kurs bulderingu od zera</td><td>Marek</td><td><span class="level level-easy">łatwy</span></td></tr>
+                                <tr><td><time>15:00</time></td><td>Mini-zawody bulderowe</td><td>Kuba</td><td><span class="level level-medium">średni</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
-            </article>
+            </div>
         </section>
 
         <section id="instruktorzy" class="section section-alt" aria-labelledby="instruktorzy-tytul">
@@ -126,19 +134,31 @@
 
         <section id="faq" class="section" aria-labelledby="faq-tytul">
             <h2 id="faq-tytul">Najczęstsze pytania</h2>
-            <div class="faq-list">
-                <article>
-                    <h3>Czy muszę mieć własny sprzęt?</h3>
-                    <p>Nie. Buty, uprząż i magnezję wypożyczysz na miejscu — ceny znajdziesz w cenniku.</p>
-                </article>
-                <article>
-                    <h3>Od ilu lat dzieci mogą się wspinać?</h3>
-                    <p>Na kursy przyjmujemy dzieci od 6 lat. Młodsze mogą wspinać się w strefie dziecięcej pod opieką rodzica.</p>
-                </article>
-                <article>
-                    <h3>Czy trzeba się zapisywać na zajęcia?</h3>
-                    <p>Tak, liczba miejsc w grupach jest ograniczona. Zapisz się przez formularz na stronie kontaktowej.</p>
-                </article>
+            <div class="accordion faq-list" id="faq-lista">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="true" aria-controls="faq-1">Czy muszę mieć własny sprzęt?</button>
+                    </h3>
+                    <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq-lista">
+                        <div class="accordion-body">Nie. Buty, uprząż i magnezję wypożyczysz na miejscu — ceny znajdziesz w cenniku.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">Od ilu lat dzieci mogą się wspinać?</button>
+                    </h3>
+                    <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq-lista">
+                        <div class="accordion-body">Na kursy przyjmujemy dzieci od 6 lat. Młodsze mogą wspinać się w strefie dziecięcej pod opieką rodzica.</div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-3" aria-expanded="false" aria-controls="faq-3">Czy trzeba się zapisywać na zajęcia?</button>
+                    </h3>
+                    <div id="faq-3" class="accordion-collapse collapse" data-bs-parent="#faq-lista">
+                        <div class="accordion-body">Tak, liczba miejsc w grupach jest ograniczona. Zapisz się przez formularz na stronie kontaktowej.</div>
+                    </div>
+                </div>
             </div>
         </section>
 

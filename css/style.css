@@ -853,3 +853,70 @@ button.btn-outline {
 .price-table tbody th {
     font-weight: 600;
 }
+
+/* ---------- 12. Bootstrap: zakładki grafiku i accordion FAQ ---------- */
+.schedule-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--kreda-ciemna);
+}
+
+.schedule-tabs .nav-link {
+    font-family: var(--font-naglowki);
+    font-weight: 600;
+    color: var(--tekst);
+    border: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.schedule-tabs .nav-link:hover {
+    color: var(--pomarancz-ciemny);
+    border-bottom-color: var(--piasek);
+}
+
+.schedule-tabs .nav-link.active {
+    color: var(--pomarancz-ciemny);
+    background-color: transparent;
+    border-bottom-color: var(--pomarancz);
+}
+
+.schedule-content {
+    background-color: #fff;
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: var(--cien);
+    padding: 1rem 1.25rem;
+}
+
+.schedule-table {
+    margin-bottom: 0;
+}
+
+.schedule-table thead th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--tekst-jasny);
+}
+
+.schedule-table time {
+    font-family: var(--font-naglowki);
+    font-weight: 700;
+}
+
+/* Accordion — kolory z naszej palety przez zmienne Bootstrapa */
+.faq-list.accordion {
+    --bs-accordion-active-bg: #fff1e6;
+    --bs-accordion-active-color: var(--grafit);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 3px var(--morski);
+    --bs-accordion-border-radius: var(--radius);
+    --bs-accordion-inner-border-radius: var(--radius);
+    max-width: 820px;
+}
+
+.accordion-button {
+    font-family: var(--font-naglowki);
+    font-weight: 600;
+    font-size: 1.05rem;
+}
