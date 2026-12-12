@@ -764,3 +764,92 @@ figcaption {
         width: 40px;
     }
 }
+
+/* ---------- 11. Bootstrap: modal, karuzela, tabela ---------- */
+button.btn-main,
+button.btn-outline {
+    font-size: 1rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.modal-content {
+    border: none;
+    border-radius: var(--radius);
+    background-color: var(--kreda);
+}
+
+.modal-header {
+    background-color: var(--grafit);
+    color: var(--kreda);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.steps li::marker {
+    color: var(--pomarancz);
+    font-weight: 700;
+}
+
+.modal-footer {
+    gap: 0.5rem;
+}
+
+/* Karuzela opinii */
+.opinions-carousel {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 4rem 3.5rem;
+}
+
+.opinions-carousel .opinion {
+    padding: 3.5rem 2.5rem 2rem;
+    text-align: center;
+    font-size: 1.2rem;
+    box-shadow: var(--cien);
+}
+
+.opinions-carousel .opinion::before {
+    top: 0.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.opinion footer {
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--tekst-jasny);
+}
+
+.carousel-indicators [data-bs-target] {
+    background-color: var(--grafit);
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 3.5rem;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1) grayscale(1);
+}
+
+/* Tabela wypożyczalni */
+.price-table {
+    --bs-table-bg: #fff;
+    margin-bottom: 0;
+}
+
+.price-table thead th {
+    --bs-table-bg: var(--grafit);
+    --bs-table-color: var(--kreda);
+    font-family: var(--font-naglowki);
+}
+
+.price-table tbody th {
+    font-weight: 600;
+}

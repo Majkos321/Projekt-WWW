@@ -44,7 +44,7 @@
                 <p class="lead-text">Największa ścianka w Krakowie: <strong>bouldering</strong>, drogi z liną i kursy dla każdego — od pierwszego wejścia po zawody.</p>
                 <div class="hero-buttons">
                     <a class="btn-main" href="#cennik">Zobacz cennik</a>
-                    <a class="btn-outline" href="kontakt.html">Pierwsze wejście</a>
+                    <button type="button" class="btn-outline" data-bs-toggle="modal" data-bs-target="#pierwszeWejscie">Pierwsze wejście</button>
                 </div>
             </div>
             <figure class="hero-img">
@@ -133,7 +133,7 @@
 
             <h3 class="table-title">Wypożyczalnia sprzętu</h3>
             <div class="table-wrap">
-                <table class="price-table">
+                <table class="table table-striped table-hover align-middle price-table">
                     <caption>Ceny wypożyczenia sprzętu za jedno wejście</caption>
                     <thead>
                         <tr><th scope="col">Sprzęt</th><th scope="col">Normalny</th><th scope="col">Ulgowy</th></tr>
@@ -150,19 +150,40 @@
 
         <section id="opinie" class="section section-alt" aria-labelledby="opinie-tytul">
             <h2 id="opinie-tytul">Opinie</h2>
-            <div class="opinions">
-                <blockquote class="opinion">
-                    <p>Przyszłam pierwszy raz w życiu i po godzinie weszłam na swój pierwszy problem. Instruktorzy super!</p>
-                    <footer>— <cite>Ania, początkująca</cite></footer>
-                </blockquote>
-                <blockquote class="opinion">
-                    <p>Najlepiej przekręcane drogi w mieście. Co dwa tygodnie mam nowe projekty.</p>
-                    <footer>— <cite>Tomek, wspina się od 6 lat</cite></footer>
-                </blockquote>
-                <blockquote class="opinion">
-                    <p>Syn chodzi na kurs dla dzieci od września i nie może się doczekać każdych zajęć.</p>
-                    <footer>— <cite>Pani Kasia, mama Kuby</cite></footer>
-                </blockquote>
+            <div id="karuzelaOpinii" class="carousel slide opinions-carousel" data-bs-ride="carousel" data-bs-interval="6000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#karuzelaOpinii" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Opinia 1"></button>
+                    <button type="button" data-bs-target="#karuzelaOpinii" data-bs-slide-to="1" aria-label="Opinia 2"></button>
+                    <button type="button" data-bs-target="#karuzelaOpinii" data-bs-slide-to="2" aria-label="Opinia 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <blockquote class="opinion">
+                            <p>Przyszłam pierwszy raz w życiu i po godzinie weszłam na swój pierwszy problem. Instruktorzy super!</p>
+                            <footer>— <cite>Ania, początkująca</cite></footer>
+                        </blockquote>
+                    </div>
+                    <div class="carousel-item">
+                        <blockquote class="opinion">
+                            <p>Najlepiej przekręcane drogi w mieście. Co dwa tygodnie mam nowe projekty.</p>
+                            <footer>— <cite>Tomek, wspina się od 6 lat</cite></footer>
+                        </blockquote>
+                    </div>
+                    <div class="carousel-item">
+                        <blockquote class="opinion">
+                            <p>Syn chodzi na kurs dla dzieci od września i nie może się doczekać każdych zajęć.</p>
+                            <footer>— <cite>Pani Kasia, mama Kuby</cite></footer>
+                        </blockquote>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#karuzelaOpinii" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Poprzednia opinia</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#karuzelaOpinii" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Następna opinia</span>
+                </button>
             </div>
         </section>
 
@@ -206,6 +227,31 @@
         </div>
         <p class="copyright"><small>&copy; 2026 Chwyt. Projekt studencki — firma fikcyjna.</small></p>
     </footer>
+
+    <!-- Okno pop-up (Bootstrap modal) -->
+    <div class="modal fade" id="pierwszeWejscie" tabindex="-1" aria-labelledby="pierwszeWejscieTytul" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-4" id="pierwszeWejscieTytul">Pierwszy raz na ściance?</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Nie potrzebujesz doświadczenia ani własnego sprzętu. Wystarczy, że:</p>
+                    <ol class="steps">
+                        <li>weźmiesz wygodne ubranie sportowe,</li>
+                        <li>wypożyczysz buty na miejscu (12 zł),</li>
+                        <li>przejdziesz 15-minutowe szkolenie z instruktorem — <strong>gratis</strong>.</li>
+                    </ol>
+                    <p class="mb-0">Szkolenia startują o każdej pełnej godzinie.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-outline" data-bs-dismiss="modal">Zamknij</button>
+                    <a href="kontakt.html" class="btn-main">Zapisz się</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
