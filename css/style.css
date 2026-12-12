@@ -920,3 +920,63 @@ button.btn-outline {
     font-weight: 600;
     font-size: 1.05rem;
 }
+
+/* ---------- 13. Bootstrap: formularz kontaktowy i toast ---------- */
+.contact-form-wrap {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--cien);
+}
+
+.contact-form .form-label {
+    font-weight: 600;
+}
+
+/* gwiazdka przy wymaganych polach — pseudoelement ::after */
+.contact-form .form-label::after {
+    content: " *";
+    color: var(--pomarancz-ciemny);
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #c9c4b8;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:hover,
+.form-select:hover {
+    border-color: var(--tekst-jasny);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--morski);
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--morski);
+    border-color: var(--morski);
+}
+
+.toast-header {
+    background-color: var(--grafit);
+    color: var(--kreda);
+}
+
+.toast-header strong {
+    color: var(--kreda);
+}
+
+.toast-header strong::before {
+    content: "✓ ";
+    color: var(--piasek);
+}
+
+.toast-header .btn-close {
+    filter: invert(1);
+}

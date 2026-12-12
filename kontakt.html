@@ -46,32 +46,38 @@
         <div class="section contact-grid">
             <section class="contact-form-wrap" aria-labelledby="formularz-tytul">
                 <h2 id="formularz-tytul">Napisz do nas</h2>
-                <form class="contact-form" action="#" method="post">
-                    <div class="form-field">
-                        <label for="imie">Imię i nazwisko</label>
-                        <input type="text" id="imie" name="imie" autocomplete="name" required>
+                <form class="contact-form needs-validation" id="formularz" action="#" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="imie" class="form-label">Imię i nazwisko</label>
+                        <input type="text" class="form-control" id="imie" name="imie" autocomplete="name" minlength="3" required>
+                        <div class="invalid-feedback">Podaj imię i nazwisko (min. 3 znaki).</div>
                     </div>
-                    <div class="form-field">
-                        <label for="email">E-mail</label>
-                        <input type="email" id="email" name="email" autocomplete="email" required>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">E-mail</label>
+                        <input type="email" class="form-control" id="email" name="email" autocomplete="email" aria-describedby="email-pomoc" required>
+                        <div id="email-pomoc" class="form-text">Odpowiemy właśnie na ten adres.</div>
+                        <div class="invalid-feedback">Wpisz poprawny adres e-mail.</div>
                     </div>
-                    <div class="form-field">
-                        <label for="temat">Temat</label>
-                        <select id="temat" name="temat" required>
+                    <div class="mb-3">
+                        <label for="temat" class="form-label">Temat</label>
+                        <select class="form-select" id="temat" name="temat" required>
                             <option value="">Wybierz temat</option>
                             <option value="kurs">Zapis na kurs</option>
                             <option value="karnet">Karnety i ceny</option>
                             <option value="grupa">Wyjście grupowe / urodziny</option>
                             <option value="inne">Inne</option>
                         </select>
+                        <div class="invalid-feedback">Wybierz temat wiadomości.</div>
                     </div>
-                    <div class="form-field">
-                        <label for="wiadomosc">Wiadomość</label>
-                        <textarea id="wiadomosc" name="wiadomosc" rows="6" required></textarea>
+                    <div class="mb-3">
+                        <label for="wiadomosc" class="form-label">Wiadomość</label>
+                        <textarea class="form-control" id="wiadomosc" name="wiadomosc" rows="6" minlength="10" required></textarea>
+                        <div class="invalid-feedback">Napisz kilka słów (min. 10 znaków).</div>
                     </div>
-                    <div class="form-check-field">
-                        <input type="checkbox" id="zgoda" name="zgoda" required>
-                        <label for="zgoda">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</label>
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="zgoda" name="zgoda" required>
+                        <label class="form-check-label" for="zgoda">Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.</label>
+                        <div class="invalid-feedback">Bez zgody nie możemy odpowiedzieć.</div>
                     </div>
                     <button type="submit" class="btn-main">Wyślij wiadomość</button>
                 </form>
@@ -134,6 +140,17 @@
         </div>
         <p class="copyright"><small>&copy; 2026 Chwyt. Projekt studencki — firma fikcyjna.</small></p>
     </footer>
+
+    <!-- Powiadomienie po wysłaniu formularza (Bootstrap toast) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="potwierdzenie" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Chwyt</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Zamknij"></button>
+            </div>
+            <div class="toast-body">Dziękujemy! Wiadomość została wysłana — odpiszemy w ciągu 24 godzin.</div>
+        </div>
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
