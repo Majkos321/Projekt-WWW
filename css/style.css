@@ -9,8 +9,9 @@
     --kreda: #f5f3ee;
     --kreda-ciemna: #e8e4da;
     --pomarancz: #e8702a;
-    --pomarancz-ciemny: #c95a17;
+    --pomarancz-ciemny: #a84a10; /* kontrast 5.2:1 na jasnym tle */
     --morski: #2a9d8f;
+    --morski-ciemny: #207a6f; /* wersja do tekstu */
     --piasek: #e9c46a;
     --tekst: #26313a;
     --tekst-jasny: #5a6670;
@@ -1090,5 +1091,42 @@ button.btn-outline {
     .price-card:hover,
     .team-card:hover {
         transform: none;
+    }
+}
+
+/* ---------- 15. Dostępność ---------- */
+
+/* Kontrast tekstu min. 4.5:1 (WCAG AA) */
+.btn-main {
+    color: var(--grafit);
+}
+
+em {
+    color: var(--morski-ciemny);
+}
+
+.price-card.featured::before {
+    color: var(--grafit);
+}
+
+/* Użytkownicy, którzy wyłączyli animacje w systemie, ich nie zobaczą */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Tryb wysokiego kontrastu w Windows */
+@media (forced-colors: active) {
+    .btn-main,
+    .btn-outline {
+        border: 2px solid ButtonText;
     }
 }
